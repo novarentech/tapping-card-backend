@@ -18,7 +18,7 @@ class StudentController extends Controller
     #[Group('Student')]
     public function index()
     {
-        $students = Student::all();
+        $students = Student::with('guardiant')->get();
         return $this->success(StudentResource::collection($students));
     }
 
@@ -29,6 +29,7 @@ class StudentController extends Controller
     public function store(StoreStudentRequest $request)
     {
         $student = Student::create($request->validated());
+        $student->load('guardiant');
         return $this->created(new StudentResource($student));
     }
 
@@ -38,6 +39,7 @@ class StudentController extends Controller
     #[Group('Student')]
     public function show(Student $student)
     {
+        $student->load('guardiant');
         return $this->success(new StudentResource($student));
     }
 
@@ -48,6 +50,7 @@ class StudentController extends Controller
     public function update(UpdateStudentRequest $request, Student $student)
     {
         $student->update($request->validated());
+        $student->load('guardiant');
         return $this->success(new StudentResource($student));
     }
 
