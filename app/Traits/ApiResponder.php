@@ -13,7 +13,7 @@ trait ApiResponder
         ], $status);
     }
 
-    protected function delete($data = null, $message = 'Deleted', $status = 200)
+    protected function deleted($data = null, $message = 'Deleted', $status = 200)
     {
         return response()->json([
             'success' => true,

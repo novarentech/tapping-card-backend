@@ -17,18 +17,6 @@ class AuthController extends Controller
     use ApiResponder;
 
     /**
-     * Register
-     *
-     * Register new user
-     */
-    #[Group('Authentication')]
-    public function register(RegisterRequest $request)
-    {
-        $user = User::create($request->all());
-        return $this->created(new UserResource($user), 'Success to register');
-    }
-
-    /**
      * Login
      *
      * Login using existing user credential

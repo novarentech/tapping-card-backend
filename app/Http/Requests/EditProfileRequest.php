@@ -4,7 +4,7 @@ namespace App\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
 
-class RegisterRequest extends FormRequest
+class EditProfileRequest extends FormRequest
 {
     /**
      * Determine if the user is authorized to make this request.
@@ -22,8 +22,8 @@ class RegisterRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'email' => 'string|max:50|min:8|email|unique:users,email',
-            'password' => 'string|min:8'
+            'email' => 'required|string|max:50|min:8|email|unique:users,email',
+            'password' => 'nullable|string|min:8'
         ];
     }
 }

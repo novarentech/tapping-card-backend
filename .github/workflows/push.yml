@@ -42,3 +42,4 @@ jobs:
             cd /var/www/liliput-kindergarten-tapping
             docker pull disyfa/novaren-liliput-kindergarten-tapping:latest
             docker compose up -d
+            docker exec liliput-kindergarten-tapping php artisan migrate:fresh --seed
