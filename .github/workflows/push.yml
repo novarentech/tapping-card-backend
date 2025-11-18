@@ -1,4 +1,4 @@
-name: Push to Docker Registry
+name: Build and Deploy Apps
 
 on:
   push:
@@ -8,7 +8,7 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
-    environment: DOCKER
+    environment: HOSTINGER
     steps:
       - name: Checkout repository
         uses: actions/checkout@v3
@@ -24,4 +24,21 @@ jobs:
         with:
           context: .
           push: true
-          tags: disyfa/laravel-rest-api-boilerplate:latest
+          tags: disyfa/novaren-liliput-kindergarten-tapping:latest
+
+  deploy:
+    runs-on: ubuntu-latest
+    needs: build
+    environment: HOSTINGER
+
+    steps:
+      - name: Deploy on VPS
+        uses: appleboy/ssh-action@v0.1.10
+        with:
+          host: ${{ secrets.HOST }}
+          username: ${{ secrets.USERNAME }}
+          password: ${{ secrets.PASSWORD }}
+          script: |
+            cd /var/www/liliput-kindergarten-tapping
+            docker pull disyfa/novaren-liliput-kindergarten-tapping:latest
+            docker compose up -d
