@@ -25,8 +25,9 @@ class AuthController extends Controller
     public function login(LoginRequest $request)
     {
         $credentials = $request->all();
-        $token = Auth::attempt($credentials);
+        $token = Auth::claims(['email' => $credentials['email']])->attempt($credentials);
         if (!$token) throw new NotAccept;
+        User::where('email', $credentials['email'])->update(['last' => now()]);
         return $this->success([
             'token' => $token,
             'expiresIn' => now()
@@ -44,5 +45,37 @@ class AuthController extends Controller
     public function profile()
     {
         return $this->success(new UserResource(Auth::user()));
+    }
+
+    /**
+     * Invalidate the JWT (logout)
+     *
+     * Meng-invalidasi token JWT sehingga tidak bisa dipakai lagi
+     */
+    #[Group('Authentication')]
+    public function logout()
+    {
+        Auth::logout(true);
+
+        return $this->success(null, 'Success logout');
+    }
+
+    /**
+     * Get JWT refreshed token
+     *
+     * Mendapatkan refresh token apabila token JWT sudah expired (max 2 jam setelah login pertama)
+     */
+    #[Group('Authentication')]
+    public function refresh()
+    {
+        $token = Auth::refresh();
+
+        return $this->success([
+            'token' => $token,
+            'expiresIn' => now()
+                ->addMinutes(Auth::factory()->getTTL())
+                ->setTimezone(config('app.timezone'))
+                ->toIso8601String(),
+        ]);
     }
 }

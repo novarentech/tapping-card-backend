@@ -15,7 +15,7 @@ class UserController extends Controller
 {
     use ApiResponder;
     /**
-     * Display a listing of the resource.
+     * Get all users
      */
     #[Group('User')]
     public function index()
@@ -25,7 +25,7 @@ class UserController extends Controller
     }
 
     /**
-     * Store a newly created resource in storage.
+     * Create new user
      */
     #[Group('User')]
     public function store(StoreUserRequest $request)
@@ -35,7 +35,7 @@ class UserController extends Controller
     }
 
     /**
-     * Display the specified resource.
+     * Get single user
      */
     #[Group('User')]
     public function show(User $user)
@@ -44,10 +44,10 @@ class UserController extends Controller
     }
 
     /**
-     * Update the specified resource in storage.
+     * Update user profile
      */
     #[Group('User')]
-    public function update(EditProfileRequest $request)
+    public function profileUpdate(EditProfileRequest $request)
     {
         $data = $request->validated();
         if (empty($data['password'])) {
@@ -57,9 +57,22 @@ class UserController extends Controller
         $user->update($data);
         return $this->success(new UserResource($user));
     }
+    /**
+     * Update single user
+     */
+    #[Group('User')]
+    public function update(EditProfileRequest $request, User $user)
+    {
+        $data = $request->validated();
+        if (empty($data['password'])) {
+            unset($data['password']);
+        }
+        $user->update($data);
+        return $this->success(new UserResource($user));
+    }
 
     /**
-     * Remove the specified resource from storage.
+     * Delete user
      */
     #[Group('User')]
     public function destroy(User $user)

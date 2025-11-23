@@ -8,9 +8,13 @@ use Illuminate\Support\Facades\Route;
 
 Route::post('login', [AuthController::class, 'login']);
 Route::middleware('auth')->group(function () {
-    Route::get('me', [AuthController::class, 'profile']);
-    Route::put('me', [UserController::class, 'update']);
-    Route::apiResource('users', UserController::class)->except('update');
+    Route::controller(AuthController::class)->group(function () {
+        Route::get('me', 'profile');
+        Route::post('logout', 'logout');
+        Route::post('refresh', 'refresh');
+    });
+    Route::put('me', [UserController::class, 'profileUpdate']);
+    Route::apiResource('users', UserController::class);
     Route::apiResource('students', StudentController::class);
     Route::apiResource('guardiants', GuardiantController::class);
 });

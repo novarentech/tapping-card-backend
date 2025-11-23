@@ -19,7 +19,8 @@ class UserFactory extends Factory
     {
         return [
             'email' => fake()->email(),
-            'password' => Hash::make('password')
+            'password' => Hash::make('password'),
+            'last' => fake()->dateTime(),
         ];
     }
 }
