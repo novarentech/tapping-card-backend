@@ -15,4 +15,8 @@ class Student extends Model
     {
         return $this->hasOne(Guardiant::class);
     }
+    public function picks()
+    {
+        return $this->hasMany(Pick::class);
+    }
 }

@@ -14,7 +14,7 @@ return new class extends Migration
     {
         Schema::create('guardiants', function (Blueprint $table) {
             $table->id();
-            $table->foreignIdFor(Student::class)->nullable()->constrained()->nullOnDelete();
+            $table->foreignIdFor(Student::class)->constrained()->onDelete('cascade');
             $table->string('name');
             $table->string('phone');
             $table->string('code')->nullable()->unique();
