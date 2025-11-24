@@ -14,7 +14,8 @@ Route::middleware('auth')->group(function () {
         Route::post('refresh', 'refresh');
     });
     Route::put('me', [UserController::class, 'profileUpdate']);
-    Route::apiResource('users', UserController::class);
+    Route::get('students/search', [StudentController::class, 'search']);
     Route::apiResource('students', StudentController::class);
     Route::apiResource('guardiants', GuardiantController::class);
+    Route::apiResource('users', UserController::class);
 });

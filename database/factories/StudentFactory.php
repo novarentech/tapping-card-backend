@@ -18,7 +18,7 @@ class StudentFactory extends Factory
     {
         return [
             'name' => fake()->name(),
-            'class' => 'Kelas ' . ucwords(fake()->word())
+            'class' => fake()->randomElement(['A1', 'A2'])
         ];
     }
 }

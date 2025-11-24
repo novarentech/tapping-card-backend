@@ -8,12 +8,13 @@ use App\Http\Requests\UpdateStudentRequest;
 use App\Http\Resources\StudentResource;
 use App\Traits\ApiResponder;
 use Dedoc\Scramble\Attributes\Group;
+use Illuminate\Http\Request;
 
 class StudentController extends Controller
 {
     use ApiResponder;
     /**
-     * Display a listing of the resource.
+     * Get all students
      */
     #[Group('Student')]
     public function index()
@@ -23,7 +24,8 @@ class StudentController extends Controller
     }
 
     /**
-     * Store a newly created resource in storage.
+     * Create new student
+     * 
      */
     #[Group('Student')]
     public function store(StoreStudentRequest $request)
@@ -34,7 +36,7 @@ class StudentController extends Controller
     }
 
     /**
-     * Display the specified resource.
+     * Get student detail
      */
     #[Group('Student')]
     public function show(Student $student)
@@ -44,7 +46,7 @@ class StudentController extends Controller
     }
 
     /**
-     * Update the specified resource in storage.
+     * Update student data
      */
     #[Group('Student')]
     public function update(UpdateStudentRequest $request, Student $student)
@@ -55,12 +57,37 @@ class StudentController extends Controller
     }
 
     /**
-     * Remove the specified resource from storage.
+     * Delete student
      */
     #[Group('Student')]
     public function destroy(Student $student)
     {
         $student->delete();
         return $this->deleted();
+    }
+    /**
+     * Search student by name or class
+     */
+    #[Group('Student')]
+    public function search(Request $request)
+    {
+        $request->validate(['name' => 'nullable|string', 'class' => 'nullable|in:A1,A2']);
+        $name  = $request->input('name');
+        $class = $request->input('class');
+
+        $query = Student::query();
+
+        // Jika search berdasarkan nama (LIKE)
+        if ($name) {
+            $query->where('name', 'like', "%{$name}%");
+        }
+
+        // Jika search berdasarkan class (persis)
+        if ($class) {
+            $query->where('class', $class);
+        }
+
+        $students = $query->with('guardiant')->get();
+        return $this->success(StudentResource::collection($students));
     }
 }

@@ -23,7 +23,7 @@ class UpdateStudentRequest extends FormRequest
     {
         return [
             'name' => 'required|string|min:3|max:60',
-            'class' => 'required|string|min:5|max:40',
+            'class' => 'required|string|in:A1,A2',
         ];
     }
 }
