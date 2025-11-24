@@ -1,59 +1,456 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Student Pick-up Management System
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+A Laravel REST API application for managing student pick-up operations with RFID card integration, real-time WhatsApp notifications, and comprehensive reporting features.
 
-## About Laravel
+## 🌐 Live Documentation
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+**API Documentation:** [https://tap.novarentech.web.id/docs](https://tap.novarentech.web.id/docs)
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## 📋 Overview
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+This system manages student pick-up tracking for educational institutions, featuring:
 
-## Learning Laravel
+-   **RFID Card Integration**: Secure card-based authentication for guardians
+-   **Real-time Notifications**: Automatic WhatsApp messages to parents/guardians
+-   **Student & Guardian Management**: Complete CRUD operations
+-   **Pick-up History Tracking**: Detailed logs with filtering capabilities
+-   **Export Functionality**: Excel and PDF report generation
+-   **Dashboard Analytics**: Real-time statistics and visualization
+-   **JWT Authentication**: Secure API access with token-based auth
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+## 🚀 Features
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+### Core Functionality
 
-## Laravel Sponsors
+-   **Authentication System**
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+    -   JWT-based login/logout
+    -   Token refresh mechanism
+    -   User profile management
 
-### Premium Partners
+-   **Student Management**
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+    -   Create, read, update, delete students
+    -   Search by name or class (A1, A2)
+    -   Assign guardians to students
 
-## Contributing
+-   **Guardian Management**
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+    -   Guardian CRUD operations
+    -   RFID card activation/deactivation
+    -   Phone number validation for WhatsApp
+    -   Search by name or card status
 
-## Code of Conduct
+-   **Pick-up Tracking**
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+    -   RFID tap-in system
+    -   Automatic duplicate detection (same day)
+    -   WhatsApp notification to guardians
+    -   Message delivery status tracking
+    -   Manual message resend capability
 
-## Security Vulnerabilities
+-   **Reporting & Analytics**
+    -   Dashboard with real-time statistics
+    -   Filter by date, student name, or class
+    -   Excel export with styling
+    -   PDF export for printing
+    -   Hourly pick-up distribution chart
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+## 🛠️ Technology Stack
 
-## License
+-   **Framework**: Laravel 12
+-   **Authentication**: JWT (tymon/jwt-auth)
+-   **API Documentation**: Scramble
+-   **Excel/PDF Export**: Maatwebsite Excel, DomPDF
+-   **Notifications**: Fonnte WhatsApp API
+-   **Database**: SQLite (configurable)
+-   **Queue System**: Database driver
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+## 📦 Installation
+
+### Prerequisites
+
+-   PHP 8.2 or higher
+-   Composer
+-   Node.js & NPM
+
+### Setup
+
+1. **Clone the repository**
+
+    ```bash
+    git clone <repository-url>
+    cd <project-directory>
+    ```
+
+2. **Run automated setup**
+
+    ```bash
+    composer setup
+    ```
+
+    This command will:
+
+    - Install PHP dependencies
+    - Copy `.env.example` to `.env`
+    - Generate application key
+    - Run database migrations
+    - Install NPM dependencies
+    - Build frontend assets
+
+3. **Configure environment variables**
+
+    Edit `.env` file:
+
+    ```env
+    JWT_SECRET=your_jwt_secret
+    FONNTE_TOKEN=your_fonnte_api_token
+    CARD_TOKEN=your_card_reader_token
+    SCANNER_TOKEN=your_scanner_token
+    ```
+
+4. **Generate JWT secret**
+
+    ```bash
+    php artisan jwt:secret
+    ```
+
+5. **Seed the database** (optional)
+    ```bash
+    php artisan db:seed
+    ```
+
+## 📚 API Documentation
+
+### Authentication Endpoints
+
+#### Login
+
+```http
+POST /api/login
+Content-Type: application/json
+
+{
+  "email": "admin@admin.com",
+  "password": "password"
+}
+```
+
+#### Get Profile
+
+```http
+GET /api/me
+Authorization: Bearer {token}
+```
+
+#### Refresh Token
+
+```http
+POST /api/refresh
+Authorization: Bearer {token}
+```
+
+#### Logout
+
+```http
+POST /api/logout
+Authorization: Bearer {token}
+```
+
+### Student Endpoints
+
+#### List All Students
+
+```http
+GET /api/students
+Authorization: Bearer {token}
+```
+
+#### Create Student
+
+```http
+POST /api/students
+Authorization: Bearer {token}
+Content-Type: application/json
+
+{
+  "name": "John Doe",
+  "class": "A1"
+}
+```
+
+#### Search Students
+
+```http
+GET /api/students/search?name=John&class=A1
+Authorization: Bearer {token}
+```
+
+### Guardian Endpoints
+
+#### List All Guardians
+
+```http
+GET /api/guardiants
+Authorization: Bearer {token}
+```
+
+#### Create Guardian
+
+```http
+POST /api/guardiants
+Authorization: Bearer {token}
+Content-Type: application/json
+
+{
+  "name": "Jane Doe",
+  "phone": "6281234567890",
+  "student_id": 1
+}
+```
+
+#### Search Guardians
+
+```http
+GET /api/guardiants/search?name=Jane&active=true
+Authorization: Bearer {token}
+```
+
+### Card Management
+
+#### Reserve Card for Activation
+
+```http
+POST /api/card/activate/{guardiant_id}
+Authorization: Bearer {token}
+```
+
+#### Activate Card (RFID Scanner)
+
+```http
+POST /api/card/activate
+Content-Type: application/json
+
+{
+  "uuid": "card-uuid-from-reader",
+  "token": "your_card_token"
+}
+```
+
+#### Deactivate Card
+
+```http
+POST /api/card/deactivate/{guardiant_id}
+Authorization: Bearer {token}
+```
+
+### Pick-up Tracking
+
+#### Tap In (RFID Entry)
+
+```http
+POST /api/tap-in
+Content-Type: application/json
+
+{
+  "uuid": "card-uuid",
+  "token": "your_scanner_token"
+}
+```
+
+#### Get Pick-up History
+
+```http
+GET /api/picks?date=2025-11-24&name=John&class=A1
+Authorization: Bearer {token}
+```
+
+#### Resend WhatsApp Message
+
+```http
+POST /api/picks/resend/{pick_id}
+Authorization: Bearer {token}
+```
+
+### Dashboard
+
+#### Get Dashboard Statistics
+
+```http
+GET /api/dashboard
+Authorization: Bearer {token}
+```
+
+Response:
+
+```json
+{
+    "success": true,
+    "message": "Success",
+    "data": {
+        "yet": 5,
+        "done": 5,
+        "total": 10,
+        "system": true,
+        "today": [
+            { "time": "13:00", "total": 2 },
+            { "time": "13:05", "total": 3 }
+        ]
+    }
+}
+```
+
+### Export Endpoints
+
+#### Export to Excel
+
+```http
+GET /api/export/excel?date=2025-11-24&name=John&class=A1
+```
+
+#### Export to PDF
+
+```http
+GET /api/export/pdf?date=2025-11-24&name=John&class=A1
+```
+
+## 🗄️ Database Structure
+
+### Users Table
+
+-   `id`: Primary key
+-   `email`: Unique email address
+-   `password`: Hashed password
+-   `last`: Last login timestamp
+
+### Students Table
+
+-   `id`: Primary key
+-   `name`: Student name
+-   `class`: Class designation (A1, A2)
+
+### Guardians Table
+
+-   `id`: Primary key
+-   `student_id`: Foreign key to students
+-   `name`: Guardian name
+-   `phone`: WhatsApp-enabled phone number
+-   `code`: RFID card UUID (nullable, unique)
+
+### Picks Table
+
+-   `id`: Primary key
+-   `student_id`: Foreign key to students
+-   `sended`: WhatsApp message delivery status
+-   `created_at`: Pick-up timestamp
+
+## 🔒 Security Features
+
+-   JWT authentication with expiration
+-   Token refresh mechanism (2 hours max)
+-   Authorization checks for protected routes
+-   RFID token validation
+-   Scanner token validation
+-   Password hashing
+-   CSRF protection
+-   Rate limiting ready
+
+## 📱 WhatsApp Integration
+
+The system uses Fonnte API for WhatsApp notifications:
+
+1. **Number Validation**: Checks if guardian's number is registered on WhatsApp
+2. **Automatic Notification**: Sends message when student is picked up
+3. **Message Template**:
+    ```
+    Halo {guardian_name}, anak Anda {student_name} telah dijemput pada pukul {time}.
+    Terima kasih atas perhatian Anda.
+    ```
+4. **Retry Mechanism**: Failed messages can be resent manually
+5. **Delivery Status**: Tracks whether messages were successfully sent
+
+## 🎨 Export Features
+
+### Excel Export
+
+-   Formatted headers with bold text
+-   Border styling
+-   Center alignment for specific columns
+-   Auto-sized columns
+-   Professional layout
+
+### PDF Export
+
+-   Same formatting as Excel
+-   Optimized margins for printing
+-   Centered page layout
+-   Ready for physical distribution
+
+## 🔄 Queue Processing
+
+The application uses database-driven queues for:
+
+-   WhatsApp message delivery
+-   Card reservation expiration (5 minutes)
+-   Scheduled tasks
+
+Queue worker runs automatically in development mode or start manually:
+
+```bash
+php artisan queue:listen --tries=1
+```
+
+## 📅 Scheduled Tasks
+
+The system includes automatic queue processing:
+
+```php
+Schedule::command('queue:work --stop-when-empty')
+    ->timezone('Asia/Jakarta')
+    ->everySecond();
+```
+
+## 🚦 API Response Format
+
+### Success Response
+
+```json
+{
+    "success": true,
+    "message": "Success",
+    "data": {}
+}
+```
+
+### Error Response
+
+```json
+{
+    "success": false,
+    "message": "Error message",
+    "data": {}
+}
+```
+
+### HTTP Status Codes
+
+-   `200`: Success
+-   `201`: Created
+-   `400`: Bad Request
+-   `403`: Forbidden/Unauthorized
+-   `404`: Not Found
+
+## 👥 Authors
+
+Built with Laravel by the Novarentech team.
+
+## 🐛 Known Issues & Limitations
+
+-   Classes are limited to A1 and A2 (configurable in validation rules)
+-   Single pick-up per student per day (duplicates are automatically removed)
+-   WhatsApp notifications require Fonnte API subscription
+-   Queue processing requires running queue worker
+
+---
+
+For detailed API documentation and testing, visit: [https://tap.novarentech.web.id/docs](https://tap.novarentech.web.id/docs)
