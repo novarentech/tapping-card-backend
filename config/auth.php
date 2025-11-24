@@ -12,7 +12,8 @@ return [
     | as required, but they're a perfect start for most applications.
     |
     */
-
+    'card' => env('CARD_TOKEN', 'token'),
+    'scanner' => env('SCANNER_TOKEN', 'token'),
     'defaults' => [
         'guard' => env('AUTH_GUARD', 'api'),
         'passwords' => env('AUTH_PASSWORD_BROKER', 'users'),
