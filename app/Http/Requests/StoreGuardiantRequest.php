@@ -23,7 +23,8 @@ class StoreGuardiantRequest extends FormRequest
     {
         return [
             'name' => 'required|string|min:3|max:50',
-            'phone' => 'required|string|min:8|max:16'
+            'phone' => 'required|string|min:8|max:16',
+            'student_id' => 'required|integer|exists:students,id|unique:guardiants,student_id'
         ];
     }
 }

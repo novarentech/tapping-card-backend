@@ -76,13 +76,9 @@ class StudentController extends Controller
         $class = $request->input('class');
 
         $query = Student::query();
-
-        // Jika search berdasarkan nama (LIKE)
         if ($name) {
             $query->where('name', 'like', "%{$name}%");
         }
-
-        // Jika search berdasarkan class (persis)
         if ($class) {
             $query->where('class', $class);
         }

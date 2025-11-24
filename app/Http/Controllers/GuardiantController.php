@@ -8,12 +8,13 @@ use App\Http\Requests\UpdateGuardiantRequest;
 use App\Http\Resources\GuardiantResource;
 use App\Traits\ApiResponder;
 use Dedoc\Scramble\Attributes\Group;
+use Illuminate\Http\Request;
 
 class GuardiantController extends Controller
 {
     use ApiResponder;
     /**
-     * Display a listing of the resource.
+     * Get all guardiants
      */
     #[Group('Guardiant')]
     public function index()
@@ -23,7 +24,7 @@ class GuardiantController extends Controller
     }
 
     /**
-     * Store a newly created resource in storage.
+     * Create new guardiant
      */
     #[Group('Guardiant')]
     public function store(StoreGuardiantRequest $request)
@@ -34,7 +35,7 @@ class GuardiantController extends Controller
     }
 
     /**
-     * Display the specified resource.
+     * Get guardiant data
      */
     #[Group('Guardiant')]
     public function show(Guardiant $guardiant)
@@ -44,7 +45,7 @@ class GuardiantController extends Controller
     }
 
     /**
-     * Update the specified resource in storage.
+     * Update guardiant data
      */
     #[Group('Guardiant')]
     public function update(UpdateGuardiantRequest $request, Guardiant $guardiant)
@@ -55,12 +56,34 @@ class GuardiantController extends Controller
     }
 
     /**
-     * Remove the specified resource from storage.
+     * Delete guardiant data
      */
     #[Group('Guardiant')]
     public function destroy(Guardiant $guardiant)
     {
         $guardiant->delete();
         return $this->deleted();
+    }
+
+    /**
+     * Search guardiant by name or card status
+     */
+    #[Group('Guardiant')]
+    public function search(Request $request)
+    {
+        $request->validate(['name' => 'nullable|string', 'active' => 'nullable|string|in:false,true']);
+        $name  = $request->input('name');
+        $active = $request->input('active');
+
+        $query = Guardiant::query();
+        if ($name) {
+            $query->where('name', 'like', "%{$name}%");
+        }
+        if ($active) {
+            $active == 'true' ? $query->whereNotNull('code') : $query->whereNull('code');
+        }
+
+        $guardiants = $query->with('student')->get();
+        return $this->success(GuardiantResource::collection($guardiants));
     }
 }
