@@ -12,6 +12,7 @@ class Pick extends Model
 {
     use HasFactory;
     protected $guarded = [];
+    protected $casts = ['sended' => 'boolean'];
     public function student()
     {
         return $this->belongsTo(Student::class);
