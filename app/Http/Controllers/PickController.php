@@ -2,15 +2,18 @@
 
 namespace App\Http\Controllers;
 
+use App\Exports\PickExport;
 use App\Models\Pick;
 use App\Http\Requests\StorePickRequest;
-use App\Http\Requests\UpdatePickRequest;
 use App\Models\Guardiant;
 use App\Models\Student;
 use App\Traits\ApiResponder;
 use App\Traits\WhatsApp;
 use Dedoc\Scramble\Attributes\Group;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
+use Maatwebsite\Excel\Excel as MaatwebsiteExcel;
+use Maatwebsite\Excel\Facades\Excel;
 
 class PickController extends Controller
 {
@@ -60,6 +63,73 @@ class PickController extends Controller
         // Ambil hasil
         $picks = $query->orderBy('created_at', 'desc')->get();
         return $this->success($picks);
+    }
+    /**
+     * Export data as Excel
+     */
+    #[Group('Export')]
+    public function excel(Request $request)
+    {
+        $request->validate(['date' => 'nullable|date', 'name' => 'nullable|string', 'class' => 'nullable|in:A1,A2']);
+        $query = Pick::with(['student', 'student.guardiant']); // sesuaikan relasi kelas
+
+        if ($request->has('date')) {
+            $query->whereDate('created_at', $request->date);
+        } else {
+            $query->whereDate('created_at', now()->toDateString());
+        }
+
+        if ($request->has('name')) {
+            $query->whereHas('student', function ($q) use ($request) {
+                $q->where('name', 'like', '%' . $request->name . '%');
+            });
+        }
+
+        if ($request->has('class')) {
+            $query->whereHas('student', function ($q) use ($request) {
+                $q->where('class', $request->class);  // ganti sesuai field di students
+            });
+        }
+
+        $picks = $query->orderBy('created_at', 'desc')->get();
+        $fileName = 'exports/excel/Rekap.xlsx';
+        Excel::store(new PickExport($picks), $fileName, 'public');
+        $url = Storage::disk('public')->url($fileName);
+        return $this->success(compact('url'));
+    }
+    /**
+     * Export data as PDF
+     */
+    #[Group('Export')]
+    public function pdf(Request $request)
+    {
+        $request->validate(['date' => 'nullable|date', 'name' => 'nullable|string', 'class' => 'nullable|in:A1,A2']);
+        $query = Pick::with(['student', 'student.guardiant']); // sesuaikan relasi kelas
+
+        if ($request->has('date')) {
+            $query->whereDate('created_at', $request->date);
+        } else {
+            $query->whereDate('created_at', now()->toDateString());
+        }
+
+        if ($request->has('name')) {
+            $query->whereHas('student', function ($q) use ($request) {
+                $q->where('name', 'like', '%' . $request->name . '%');
+            });
+        }
+
+        if ($request->has('class')) {
+            $query->whereHas('student', function ($q) use ($request) {
+                $q->where('class', $request->class);  // ganti sesuai field di students
+            });
+        }
+
+
+        $picks = $query->orderBy('created_at', 'desc')->get();
+        $fileName = 'exports/pdf/Rekap.pdf';
+        Excel::store(new PickExport($picks), $fileName, 'public', MaatwebsiteExcel::DOMPDF);
+        $url = Storage::disk('public')->url($fileName);
+        return $this->success(compact('url'));
     }
 
     /**

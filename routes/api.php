@@ -11,6 +11,8 @@ use Illuminate\Support\Facades\Route;
 Route::post('login', [AuthController::class, 'login'])->middleware('guest');
 Route::post('tap-in', [PickController::class, 'tapIn']);
 Route::post('card/activate', [CardController::class, 'activate']);
+Route::get('export/excel', [PickController::class, 'excel']);
+Route::get('export/pdf', [PickController::class, 'pdf']);
 Route::middleware('auth')->group(function () {
     Route::controller(AuthController::class)->group(function () {
         Route::get('me', 'profile');
