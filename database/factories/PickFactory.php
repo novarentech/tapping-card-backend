@@ -2,6 +2,7 @@
 
 namespace Database\Factories;
 
+use App\Models\Student;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
@@ -17,7 +18,8 @@ class PickFactory extends Factory
     public function definition(): array
     {
         return [
-            //
+            'sended' => fake()->boolean(),
+            'student_id' => Student::inRandomOrder()->first()->id
         ];
     }
 }

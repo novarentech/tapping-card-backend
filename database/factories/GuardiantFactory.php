@@ -20,9 +20,9 @@ class GuardiantFactory extends Factory
     {
         $exist = fake()->boolean();
         return [
-            'student_id' => $exist ? Student::whereNotIn('id', Guardiant::whereNotNull('student_id')->pluck('student_id'))->inRandomOrder()->first()->id : null,
+            'student_id' => Student::whereNotIn('id', Guardiant::whereNotNull('student_id')->pluck('student_id'))->inRandomOrder()->first()->id,
             'name' => fake()->name(),
-            'phone' => fake()->phoneNumber(),
+            'phone' => fake()->randomElement(['6289636055420', '6283120855539', '628156508128', '6288238679494']),
             'code' => $exist ? fake()->uuid() : null
         ];
     }
