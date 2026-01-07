@@ -15,7 +15,7 @@ return new class extends Migration
             $table->id();
             $table->string('email')->unique();
             $table->string('password');
-            $table->datetime('last');
+            $table->datetime('last')->default(now());
             $table->timestamps();
         });
     }
