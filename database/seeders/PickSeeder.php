@@ -19,11 +19,14 @@ class PickSeeder extends Seeder
 
         foreach ($students as $student) {
 
-            $dates = collect(range(1, 4))
-                ->random(4)
-                ->map(function ($day) {
-                    return Carbon::now()->startOfWeek()->subDays($day);
-                });
+            $dates = collect(range(0, 3))
+                    ->map(function ($day) {
+                        return Carbon::now()
+                            ->startOfWeek()
+                            ->addDays(now()->dayOfWeek) // kembali ke hari ini
+                            ->subDays($day);
+                    });
+
 
             foreach ($dates as $date) {
                 $hour = 13;
