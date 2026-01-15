@@ -8,7 +8,6 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
-    environment: HOSTINGER
     steps:
       - name: Checkout repository
         uses: actions/checkout@v3
@@ -24,23 +23,22 @@ jobs:
         with:
           context: .
           push: true
-          tags: disyfa/novaren-liliput-kindergarten-tapping:latest
+          tags: ${{secrets.DOCKER_USERNAME}}/${{github.event.repository.name}}:latest
 
   deploy:
     runs-on: ubuntu-latest
     needs: build
-    environment: HOSTINGER
 
     steps:
       - name: Deploy on VPS
         uses: appleboy/ssh-action@v0.1.10
         with:
-          host: ${{ secrets.HOST }}
-          username: ${{ secrets.USERNAME }}
-          password: ${{ secrets.PASSWORD }}
-          port: ${{secrets.PORT}}
+          host: ${{ secrets.VPS_1_HOST_IP }}
+          username: ${{ secrets.VPS_1_HOST_USERNAME }}
+          password: ${{ secrets.VPS_1_HOST_PASSWORD }}
+          port: ${{ secrets.VPS_1_HOST_PORT }}
           script: |
-            cd /var/www/liliput-kindergarten-tapping
-            docker pull disyfa/novaren-liliput-kindergarten-tapping:latest
+            cd /media/${{github.event.repository.name}}
+            docker compose pull
+            docker compose down
             docker compose up -d
-            docker exec liliput-kindergarten-tapping php artisan migrate:fresh --seed --force
